@@ -1,0 +1,11 @@
+<view class="start-page">
+  <!-- 自定义导航栏与正文位于同一个背景容器中 -->
+  <view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
+  <view class="navigation-bar">
+    <text class="navigation-title">首页</text>
+  </view>
+
+  <view class="page-content">
+    <text class="page-title">欢迎使用</text>
+  </view>
+</view>

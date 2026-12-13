@@ -1,0 +1,34 @@
+page {
+  min-height: 100%;
+  background-color: #dcecff;
+}
+
+.start-page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #b8ddff 0%, #e8f3ff 48%, #ffffff 100%);
+}
+
+.navigation-bar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 32rpx;
+}
+
+.navigation-title {
+  color: #17324d;
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.page-content {
+  padding: 80rpx 32rpx 48rpx;
+}
+
+.page-title {
+  color: #17324d;
+  font-size: 48rpx;
+  font-weight: 600;
+}
