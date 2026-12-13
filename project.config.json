@@ -46,7 +46,7 @@
   },
   "appid": "wx0a57eb59d60a9fa6",
   "projectname": "quickstart-wx-cloud",
-  "libVersion": "2.20.1",
+  "libVersion": "2.21.2",
   "cloudfunctionTemplateRoot": "cloudfunctionTemplate/",
   "condition": {
     "search": {

@@ -1,34 +1,123 @@
 page {
   min-height: 100%;
-  background-color: #dcecff;
+  background-color: #f5dfd3;
 }
 
 .start-page {
-  box-sizing: border-box;
-  min-height: 100vh;
-  background: linear-gradient(180deg, #b8ddff 0%, #e8f3ff 48%, #ffffff 100%);
-}
-
-.navigation-bar {
+  position: relative;
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  height: 44px;
-  padding: 0 32rpx;
+  justify-content: center;
+  min-height: 100vh;
+  background: radial-gradient(circle at 35% 28%, #f9e9df, #f1d4c5 72%, #e9c7b7);
 }
 
-.navigation-title {
-  color: #17324d;
-  font-size: 34rpx;
+.status-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.start-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 220rpx;
+  height: 220rpx;
+}
+
+.start-button {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 220rpx;
+  height: 220rpx;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #633d36;
+  font-size: 40rpx;
   font-weight: 600;
+  line-height: 1;
 }
 
-.page-content {
-  padding: 80rpx 32rpx 48rpx;
+.start-button::after,
+.avatar-button::after,
+.save-button::after,
+.decline-button::after {
+  border: none;
 }
 
-.page-title {
-  color: #17324d;
-  font-size: 48rpx;
+.profile-form {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 48rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.form-title {
+  color: #633d36;
+  font-size: 36rpx;
   font-weight: 600;
+  margin-bottom: 32rpx;
+}
+
+.avatar-button {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 144rpx;
+  align-items: center;
+  justify-content: center;
+  width: 144rpx;
+  height: 144rpx;
+  min-width: 144rpx;
+  max-width: 144rpx;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.48);
+  color: #79564b;
+  font-size: 24rpx;
+  line-height: 1;
+  overflow: hidden;
+}
+
+.avatar-image {
+  display: block;
+  width: 144rpx;
+  height: 144rpx;
+  border-radius: 50%;
+}
+
+.nickname-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 88rpx;
+  margin: 36rpx 0;
+  padding: 0 24rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.48);
+  color: #633d36;
+  text-align: center;
+}
+
+.save-button {
+  width: 100%;
+  border-radius: 44rpx;
+  background: rgba(177, 111, 91, 0.72);
+  color: #fff;
+}
+
+.decline-button {
+  width: 100%;
+  margin-top: 18rpx;
+  background: transparent;
+  color: #79564b;
+  font-size: 26rpx;
 }

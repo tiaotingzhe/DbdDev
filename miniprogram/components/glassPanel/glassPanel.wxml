@@ -1,0 +1,7 @@
+<view class="glass-surface {{shape === 'circle' ? 'glass-circle' : ''}}"
+  style="width: {{shape === 'circle' ? size : width}}; height: {{shape === 'circle' ? size : 'auto'}};"
+  bindlongpress="onLongPress" bindtouchend="onTouchEnd" bindtouchcancel="onTouchEnd">
+  <view class="glass-effect {{pulse && !pressing && !expanded && !collapsing ? 'glass-pulse' : ''}}"
+    style="transform: scale({{expanded ? expansionScale : 1}});"></view>
+  <view class="glass-content"><slot></slot></view>
+</view>

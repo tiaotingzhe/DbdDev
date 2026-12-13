@@ -1,4 +1,6 @@
 {
-  "usingComponents": {},
+  "usingComponents": {
+    "glass-panel": "/components/glassPanel/glassPanel"
+  },
   "navigationStyle": "custom"
 }

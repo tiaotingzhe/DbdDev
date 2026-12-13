@@ -1,11 +1,20 @@
 <view class="start-page">
-  <!-- 自定义导航栏与正文位于同一个背景容器中 -->
   <view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
-  <view class="navigation-bar">
-    <text class="navigation-title">首页</text>
+  <view wx:if="{{!showProfile}}" class="start-control">
+    <glass-panel class="start-glass" shape="circle" size="220rpx" expand-on-long-press="{{true}}" pulse="{{true}}">
+      <button class="start-button" hover-class="none" loading="{{saving}}" disabled="{{saving}}" bindtap="onStart" bindlongpress="onStartLongPress" bindtouchend="onStartTouchEnd" bindtouchcancel="onStartTouchCancel">开始</button>
+    </glass-panel>
   </view>
-
-  <view class="page-content">
-    <text class="page-title">欢迎使用</text>
-  </view>
+  <glass-panel wx:else width="640rpx">
+    <view class="profile-form">
+      <text class="form-title">完善资料</text>
+      <button class="avatar-button" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image wx:if="{{avatarUrl}}" class="avatar-image" src="{{avatarUrl}}" mode="aspectFit"></image>
+        <text wx:else>选择头像</text>
+      </button>
+      <input class="nickname-input" type="nickname" placeholder="填写微信昵称" value="{{nickName}}" bindinput="onNickNameInput" />
+      <button class="save-button" loading="{{saving}}" disabled="{{saving}}" bindtap="onSaveProfile">同意并开始</button>
+      <button class="decline-button" disabled="{{saving}}" bindtap="onDecline">暂不授权</button>
+    </view>
+  </glass-panel>
 </view>
