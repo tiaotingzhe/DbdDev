@@ -1,2 +1,23 @@
-<!--pages/mainPage/mainPage.wxml-->
-<text>pages/mainPage/mainPage.wxml</text>
+<view class="main-page">
+  <view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
+  <view class="key-panel" style="padding-top: {{statusBarHeight + 32}}px;">
+    <view class="key-label">输入密钥：</view>
+    <view class="digit-row">
+      <input wx:for="{{digits}}" wx:key="id" class="digit-input" type="number" maxlength="1"
+        value="{{item.value}}" data-index="{{index}}" bindinput="onDigitInput" />
+    </view>
+    <button class="confirm-button" bindtap="onConfirmKey">确认密钥</button>
+  </view>
+  <view class="stage-grid">
+    <view class="stage-card" wx:for="{{stages}}" wx:key="id">
+      <glass-panel class="stage-glass" width="100%">
+        <button class="stage-button" data-index="{{index}}" bindtap="onStageTap" hover-class="none" aria-label="关卡{{index + 1}}">
+          <image wx:if="{{index !== 0 || isDbdtiLocked === true}}" class="lock-image" src="/images/lock.png" mode="aspectFit"></image>
+          <text wx:elif="{{isDbdtiLocked === false}}" class="stage-name">dbdti</text>
+          <text wx:else class="loading-text">加载中</text>
+        </button>
+      </glass-panel>
+      <view wx:if="{{index === 0 && isDbdtiLocked === false}}" class="clue-button" hover-class="clue-button-active" bindtap="onExploreClue">探寻线索</view>
+    </view>
+  </view>
+</view>

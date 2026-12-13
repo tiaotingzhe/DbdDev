@@ -1,66 +1,90 @@
-// pages/mainPage/mainPage.js
+const initialKey = '9999'
+
 Page({
-
-  /**
-   * 页面的初始数据
-   */
   data: {
-
+    statusBarHeight: 0,
+    isDbdtiLocked: null,
+    digits: [0, 1, 2, 3].map(id => ({ id, value: '' })),
+    stages: [{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }]
   },
 
-  /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad(options) {
-
+  onLoad() {
+    const windowInfo = wx.getWindowInfo
+      ? wx.getWindowInfo()
+      : wx.getSystemInfoSync()
+    this.setData({ statusBarHeight: windowInfo.statusBarHeight || 0 })
   },
 
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady() {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面显示
-   */
   onShow() {
-
+    this.loadLockState()
   },
 
-  /**
-   * 生命周期函数--监听页面隐藏
-   */
-  onHide() {
-
+  async loadLockState() {
+    try {
+      const response = await wx.cloud.callFunction({
+        name: 'saveUser',
+        data: { action: 'check' }
+      })
+      if (!response.result || typeof response.result.isDbdtiLocked !== 'boolean') {
+        throw new Error('锁状态查询结果无效')
+      }
+      this.setData({ isDbdtiLocked: response.result.isDbdtiLocked })
+    } catch (error) {
+      console.error('读取关卡状态失败', error)
+      wx.showToast({ title: '关卡状态加载失败', icon: 'none' })
+    }
   },
 
-  /**
-   * 生命周期函数--监听页面卸载
-   */
-  onUnload() {
-
+  onDigitInput(event) {
+    const index = Number(event.currentTarget.dataset.index)
+    const value = String(event.detail.value || '').replace(/\D/g, '').slice(0, 1)
+    const digits = this.data.digits.slice()
+    digits[index] = { id: index, value }
+    this.setData({ digits })
+    return value
   },
 
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh() {
-
+  onConfirmKey() {
+    const isCorrect = this.data.digits.map(digit => digit.value).join('') === initialKey
+    wx.showModal({
+      title: '提示',
+      content: isCorrect ? '输入正确！' : '输入错误！',
+      showCancel: false
+    })
   },
 
-  /**
-   * 页面上拉触底事件的处理函数
-   */
-  onReachBottom() {
+  onStageTap(event) {
+    const index = Number(event.currentTarget.dataset.index)
+    if (index === 0) {
+      if (this.data.isDbdtiLocked === false) {
+        wx.navigateTo({ url: '/pages/dbdtiPage/dbdtiPage' })
+        return
+      }
+      if (this.data.isDbdtiLocked !== true) return
+      wx.vibrateShort({ type: 'light' })
+      wx.showModal({
+        title: '提示',
+        content: '是否进入解密关卡？',
+        confirmText: '进入',
+        cancelText: '离开',
+        success: result => {
+          if (result.confirm) {
+            wx.navigateTo({ url: '/pages/dbdtiUnlockPage/dbdtiUnlockPage' })
+          }
+        }
+      })
+      return
+    }
 
+    wx.showModal({
+      title: '提示',
+      content: '前面的区域以后再探索吧!',
+      showCancel: false,
+      confirmText: '知道了'
+    })
   },
 
-  /**
-   * 用户点击右上角分享
-   */
-  onShareAppMessage() {
-
+  onExploreClue() {
+    wx.navigateTo({ url: '/pages/dbdtiUnlockPage/dbdtiUnlockPage' })
   }
 })

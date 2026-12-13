@@ -1,1 +1,149 @@
-/* pages/mainPage/mainPage.wxss */
+page {
+  min-height: 100%;
+  background-color: #eab7b8;
+}
+
+.main-page {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  background: radial-gradient(circle at 30% 20%, #f7d9d3 0%, #edbfc0 55%, #dfa5aa 100%);
+}
+
+.status-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.key-panel {
+  box-sizing: border-box;
+  width: 100%;
+  padding-right: 56rpx;
+  padding-left: 56rpx;
+}
+
+.key-label {
+  width: 100%;
+  color: #713f49;
+  font-size: 36rpx;
+  font-weight: 600;
+  text-align: center;
+}
+
+.digit-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 36rpx;
+}
+
+.digit-input {
+  box-sizing: border-box;
+  width: 112rpx;
+  height: 96rpx;
+  padding: 0;
+  border: 0;
+  border-bottom: 4rpx solid #a76d76;
+  border-radius: 0;
+  background: transparent;
+  color: #713f49;
+  font-size: 54rpx;
+  line-height: 96rpx;
+  text-align: center;
+}
+
+.confirm-button {
+  width: 320rpx;
+  margin-top: 48rpx;
+  border-radius: 40rpx;
+  background-color: #ae737c;
+  color: #fff;
+  font-size: 30rpx;
+}
+
+.confirm-button::after {
+  border: none;
+}
+
+.stage-grid {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 72rpx;
+  padding: 0 42rpx;
+  row-gap: 28rpx;
+}
+
+.stage-card {
+  display: flex;
+  flex-direction: column;
+  width: 48%;
+}
+
+.stage-glass {
+  display: block;
+  width: 100%;
+}
+
+.stage-button {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 290rpx;
+  margin: 0;
+  padding: 0;
+  border-radius: 36rpx;
+  background: transparent;
+}
+
+.stage-button::after {
+  border: none;
+}
+
+.lock-image {
+  display: block;
+  width: 116rpx;
+  height: 116rpx;
+}
+
+.stage-name {
+  color: #82454f;
+  font-size: 42rpx;
+  font-weight: 600;
+  letter-spacing: 3rpx;
+}
+
+.loading-text {
+  color: #9d6d72;
+  font-size: 26rpx;
+}
+
+.clue-button {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 72.5rpx;
+  min-width: 0;
+  margin: 18rpx 0 0;
+  padding: 0;
+  border-radius: 30rpx;
+  background: rgba(255, 255, 255, 0.45);
+  color: #82454f;
+  font-size: 26rpx;
+  line-height: 1;
+}
+
+.clue-button-active {
+  background: rgba(255, 255, 255, 0.65);
+}

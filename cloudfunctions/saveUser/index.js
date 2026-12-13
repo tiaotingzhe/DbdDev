@@ -10,9 +10,9 @@ function isMissingCollection(error) {
 async function findUser(users, openid) {
   try {
     const result = await users.where({ _id: openid }).limit(1).get()
-    return { exists: result.data.length > 0, missingCollection: false }
+    return { exists: result.data.length > 0, record: result.data[0] || null, missingCollection: false }
   } catch (error) {
-    if (isMissingCollection(error)) return { exists: false, missingCollection: true }
+    if (isMissingCollection(error)) return { exists: false, record: null, missingCollection: true }
     throw error
   }
 }
@@ -23,7 +23,12 @@ exports.main = async (event = {}) => {
 
   const users = db.collection('users')
   const user = await findUser(users, openid)
-  if (event.action === 'check') return { exists: user.exists }
+  if (event.action === 'check') {
+    return {
+      exists: user.exists,
+      isDbdtiLocked: user.record ? user.record.isDbdtiLocked !== false : true
+    }
+  }
   if (event.action !== 'register') throw new Error('不支持的操作')
 
   if (user.exists) return { exists: true }
@@ -43,7 +48,7 @@ exports.main = async (event = {}) => {
 
   const now = db.serverDate()
   await users.doc(openid).set({
-    data: { openId: openid, nickName, avatarFileID, createdAt: now, updatedAt: now }
+    data: { openId: openid, nickName, avatarFileID, isDbdtiLocked: true, createdAt: now, updatedAt: now }
   })
   return { exists: true }
 }
